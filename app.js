@@ -311,6 +311,8 @@
     if (shareEl) shareEl.textContent = input.monthlySaving > 0 ? `${sharePct}%` : "超過儲蓄";
     const roiEl = document.getElementById("kpiRoiValue");
     if (roiEl) roiEl.textContent = `+${(analysis.mainSim.roi * 100).toFixed(1)}%`;
+    const roiLabelEl = document.getElementById("kpiRoiLabel");
+    if (roiLabelEl) roiLabelEl.textContent = isReal ? "期末累計投資報酬率 (ROI，名目值)" : "期末累計投資報酬率 (ROI)";
     const monthlyFreeEl = document.getElementById("kpiMonthlyFree");
     if (monthlyFreeEl) monthlyFreeEl.textContent = fmt(analysis.mainSim.parts.saved.total);
     const pmtEl = document.getElementById("kpiRequiredPmt");
@@ -394,6 +396,7 @@
 
     // 5. Interdisciplinary 3 Pillars
     renderPillars(analysis);
+    renderCalcNotes(analysis);
 
     // 6. Yearly Table
     const tbody = document.getElementById("yearlyTableBody");
@@ -416,6 +419,70 @@
         `;
       })
       .join("");
+  }
+
+  /**
+   * 結果頁「計算說明」：列出 5 個核心計算，並代入使用者目前的數字
+   */
+  function renderCalcNotes(analysis) {
+    const F = window.BWFinance;
+    const fmt = F.formatCurrency;
+    const input = analysis.input;
+    const isReal = analysis.basis === "real";
+    const last = analysis.mainSim.final;
+    const parts = analysis.mainSim.parts;
+    const gr = analysis.goalResult;
+    const pct = (v) => `${(v * 100).toFixed(4)}%`;
+
+    const annualRate = analysis.profile.rate;
+    const monthlyRate = Math.pow(1 + annualRate, 1 / 12) - 1;
+    const goalAnnual = isReal ? (1 + annualRate) / (1 + F.INFLATION_RATE) - 1 : annualRate;
+    const goalMonthly = Math.pow(1 + goalAnnual, 1 / 12) - 1;
+    const rateLabel = isReal ? "實質月報酬率" : "月報酬率";
+
+    const items = [
+      {
+        name: "每年吸菸支出",
+        formula: "第 n 年支出 ＝ 首年每月支出 × 12 × (1 ＋ 漲幅)^(n−1)",
+        yours: `每月 ${fmt(parts.full.total)}，每年漲幅 ${input.includePriceGrowth ? "2%" : "0%"}，${input.horizon} 年名目合計 ${fmt(last.cumCostNominal)}`,
+      },
+      {
+        name: "戒菸投資終值",
+        formula: "本月資產 ＝ 上月資產 × (1 ＋ 月報酬率) ＋ 本月投入；月報酬率 ＝ (1 ＋ 年報酬率)^(1/12) − 1",
+        yours: `首年每月投入 ${fmt(parts.saved.total)}，月報酬率 ${pct(monthlyRate)}，${input.horizon} 年後名目資產 ${fmt(last.fvNominal)}`,
+      },
+      {
+        name: "目標反推月存 (PMT)",
+        formula: "每月應存 ＝ 目標 × 月報酬率 ÷ [(1 ＋ 月報酬率)^月數 − 1]",
+        yours: `目標 ${fmt(gr.goalAmount)}，${rateLabel} ${pct(goalMonthly)}，${input.horizon * 12} 個月，每月應存 ${fmt(analysis.requiredPmt)}`,
+      },
+      {
+        name: "實質購買力",
+        formula: "實質資產 ＝ 名目資產 ÷ (1 ＋ 2%)^年數；支出則依發生月份逐月折現",
+        yours: `資產 ${fmt(last.fvNominal)} 約等於今日的 ${fmt(last.fvReal)}`,
+      },
+      {
+        name: "目標提早時間",
+        formula: "只靠原本儲蓄的達標月數 − 加入戒菸資金後的達標月數（皆逐月複利累加）",
+        yours: `原本 ${F.formatMonthsToYears(gr.monthsWithoutQuit)}，加入戒菸資金後 ${F.formatMonthsToYears(gr.monthsWithQuit)}`,
+      },
+    ];
+
+    const realNote = isReal
+      ? `<li class="calc-note">實質口徑下，支出按發生月份折現，資產與複利收益按期末折現，因此「資產 − 累計支出」不會等於「複利收益」。</li>`
+      : "";
+
+    document.getElementById("calcNotesList").innerHTML =
+      items
+        .map(
+          (i) => `
+          <li>
+            <strong>${i.name}</strong>
+            <span class="calc-formula">${i.formula}</span>
+            <span class="calc-yours">您的數字：${i.yours}</span>
+          </li>`
+        )
+        .join("") + realNote;
   }
 
   function renderPillars(analysis) {
@@ -692,6 +759,11 @@
       });
       renderReport();
     });
+  });
+
+  document.getElementById("btnShowCalcNotes").addEventListener("click", () => {
+    switchReportTab("table");
+    document.getElementById("calcNotes").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   document.getElementById("btnPrintReport").addEventListener("click", () => {

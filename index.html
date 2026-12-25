@@ -136,10 +136,10 @@
 
             <div class="compound-stage" data-reveal>
               <div class="compound-amount" aria-live="polite">
-                <span class="currency-prefix">NT$</span><span id="sceneThreeAmount">2,377,507</span>
+                <span class="currency-prefix">NT$</span><span id="sceneThreeAmount">2,315,635</span>
               </div>
               <p class="compound-meta" id="sceneThreeMeta">
-                大盤指數 ETF（年化 7.0%）· 累計投入 NT$ 1,095,000 · 時間複利 +NT$ 1,282,507
+                大盤指數 ETF（年化 7.0%）· 累計投入 NT$ 1,095,000 · 時間複利 +NT$ 1,220,635
               </p>
 
               <!-- Minimalist Single-Focus SVG Asset Curve -->
@@ -520,7 +520,7 @@
           <!-- STEP 5: Investment Profile -->
           <div class="quiz-step" data-step="5">
             <h2 class="q-title">如果省下這筆錢，你敢怎麼讓它幫你賺錢？</h2>
-            <p class="q-subtitle">我們將以該工具的長期歷史平均年化報酬率進行複利模擬，並在報告中同時比較四種工具。</p>
+            <p class="q-subtitle">我們將以各工具的情境假設年化報酬率進行複利模擬，並在報告中同時比較四種工具。</p>
 
             <div class="option-grid cols-2" role="radiogroup" aria-label="理財風格">
               <label class="select-card">
@@ -657,6 +657,7 @@
             </div>
             <div class="report-hero-actions no-print">
               <button type="button" class="btn btn-secondary btn-sm" id="btnEditAnswers">重填問卷</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnShowCalcNotes">計算說明</button>
               <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadCsv">匯出 CSV</button>
               <button type="button" class="btn btn-primary btn-sm" id="btnPrintReport">存成 PDF</button>
             </div>
@@ -805,7 +806,7 @@
                 <strong id="kpiSavingsShare">0%</strong>
               </div>
               <div class="mini-kpi">
-                <span>期末累計投資報酬率 (ROI)</span>
+                <span id="kpiRoiLabel">期末累計投資報酬率 (ROI)</span>
                 <strong id="kpiRoiValue">+0%</strong>
               </div>
               <div class="mini-kpi">
@@ -821,6 +822,19 @@
             <ul class="pillar-points compact-points" id="financePillarPoints"></ul>
           </section>
 
+          <section class="report-card" id="calcNotes">
+            <h2 class="section-title">計算說明</h2>
+            <p class="section-desc">結果由以下 5 個核心計算得出，並代入您目前的數字。</p>
+            <ol class="calc-list" id="calcNotesList"></ol>
+            <h3 class="calc-subtitle">假設與來源</h3>
+            <ul class="pillar-points compact-points">
+              <li><strong>投資報酬率：</strong>定存 1.7%、債券 4.2%、大盤 ETF 7.0%、成長股 9.5%，為本組設定的固定情境，不是歷史績效或預測。定存可對照<a href="https://rate.bot.com.tw/twd/2026-01-01" target="_blank" rel="noopener">臺灣銀行 2026/1/1 牌告</a>一年期定期儲蓄存款固定利率 1.725%。</li>
+              <li><strong>通膨與菸價漲幅：</strong>兩者各假設每年 2%。通膨可對照<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/235723/news11412.pdf" target="_blank" rel="noopener">主計總處</a>公布的 2025 年平均 CPI 漲幅 1.66%；菸價漲幅為本組假設。</li>
+              <li><strong>吸菸體保費差額：</strong>基本保障每年 3,600 元、完整保障每年 7,200 元，為本組估計，實際依年齡、性別、保額與保單而異。</li>
+              <li><strong>日常照護：</strong>每月 150 元，為本組估計。</li>
+              <li><strong>未計入：</strong>投資手續費、稅負與市場波動。</li>
+            </ul>
+          </section>
           <section class="report-card">
             <h2 class="section-title">完整逐年財務試算明細表</h2>
             <p class="section-desc">此明細表與上方「匯出 CSV」下載之試算結果完全一致。</p>
@@ -843,7 +857,7 @@
         </div>
 
         <footer class="report-disclaimer standalone-disclaimer">
-          <strong>說明：</strong>本系統為大學跨領域專題（財務金融、呼吸治療、公共衛生）之試算與衛教工具。投資報酬為長期歷史區間情境模擬，不保證實際獲利；吸菸體保費差額為一般區間估算；健康內容不構成個人診斷，戒菸諮詢請撥衛福部免費專線 <strong>0800-636363</strong>。
+          <strong>說明：</strong>本系統為大學跨領域專題（財務金融、呼吸治療、公共衛生）之試算與衛教工具。投資報酬為固定報酬率的情境模擬，不保證實際獲利；吸菸體保費差額為一般區間估算；健康內容不構成個人診斷，戒菸諮詢請撥衛福部免費專線 <strong>0800-636363</strong>。
         </footer>
       </div>
     </section>
@@ -861,28 +875,28 @@
           <input type="radio" name="cineInvestProfile" value="deposit" />
           <span class="cine-radio-label">
             <strong>銀行定存</strong>
-            <small>歷史區間假設年化 1.7% · 極低波動</small>
+            <small>情境假設年化 1.7% · 極低波動</small>
           </span>
         </label>
         <label class="cine-radio-row">
           <input type="radio" name="cineInvestProfile" value="bond" />
           <span class="cine-radio-label">
             <strong>投資級債券／平衡收息</strong>
-            <small>歷史區間假設年化 4.2% · 中低波動</small>
+            <small>情境假設年化 4.2% · 中低波動</small>
           </span>
         </label>
         <label class="cine-radio-row">
           <input type="radio" name="cineInvestProfile" value="etf" checked />
           <span class="cine-radio-label">
             <strong>市值型大盤指數 ETF</strong>
-            <small>歷史區間假設年化 7.0% · 中度波動（預設）</small>
+            <small>情境假設年化 7.0% · 中度波動（預設）</small>
           </span>
         </label>
         <label class="cine-radio-row">
           <input type="radio" name="cineInvestProfile" value="equity" />
           <span class="cine-radio-label">
             <strong>成長型股票組合</strong>
-            <small>歷史區間假設年化 9.5% · 較高波動</small>
+            <small>情境假設年化 9.5% · 較高波動</small>
           </span>
         </label>
       </div>
@@ -917,7 +931,7 @@
         <li><span>通膨處理</span><strong>預設名目口徑（可切換扣除 2% 年通膨）</strong></li>
       </ul>
       <p class="cine-modal-note">
-        本工具之年化報酬率僅為長期歷史區間情境假設，實際金融市場存在價格波動與本金虧損風險，不代表未來績效，亦不構成任何投資建議。
+        本工具之年化報酬率僅為本組設定的情境假設，實際金融市場存在價格波動與本金虧損風險，不代表未來績效，亦不構成任何投資建議。
       </p>
     </div>
   </div>

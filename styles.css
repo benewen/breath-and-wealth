@@ -1606,6 +1606,55 @@ body {
   font-weight: 500;
 }
 
+/* Calculation Notes */
+#calcNotes {
+  scroll-margin-top: 90px;
+}
+
+#calcNotes a {
+  color: var(--gold);
+}
+
+.calc-list {
+  margin: 18px 0 24px;
+  padding-left: 1.4em;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.calc-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.calc-list li strong {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.calc-formula,
+.calc-yours {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.calc-yours {
+  color: var(--gold);
+}
+
+.calc-list .calc-note {
+  list-style: none;
+  border-bottom: 0;
+}
+
+.calc-subtitle {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 980px) {
   .verdict-top {
@@ -1708,6 +1757,11 @@ body {
   .breakdown-amount,
   .report-summary,
   .pillar-points,
+  .calc-list,
+  .calc-list li strong,
+  .calc-yours,
+  .calc-subtitle,
+  #calcNotes a,
   .data-table th,
   .data-table td {
     color: #111111 !important;
