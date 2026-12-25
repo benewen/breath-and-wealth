@@ -13,11 +13,14 @@ window.BWFinance = (function () {
   const INFLATION_RATE = 0.02; // 預設年通膨率 2.0%
   const PRICE_GROWTH_RATE = 0.02; // 菸稅／物價溫和年漲幅 2.0%
 
+  // 每包價格假設（元），用於換算每日包數與包年數；雙重使用取紙菸與加熱菸平均
+  const PACK_PRICE = { cigarette: 150, heated: 130, dual: 140 };
+
   const PRODUCT_META = {
     cigarette: {
       id: "cigarette",
       label: "傳統紙菸",
-      unitHint: "以每包 120 元換算，約每日 {packs} 包",
+      unitHint: "以每包 150 元換算，約每日 {packs} 包",
       defaultDeviceAnnual: 0,
       hasCombustion: true,
       isBannedInTW: false,
@@ -199,17 +202,16 @@ window.BWFinance = (function () {
   /**
    * 計算達成夢想目標金額所需月數（上限 600 個月 = 50 年）
    */
-  function monthsToReachGoal(goalAmount, baseMonthlySaving, extraMonthlyInvest, annualRate, includePriceGrowth) {
+  function monthsToReachGoal(goalAmount, baseMonthlySaving, extraMonthlyInvest, annualRate, extraGrowthRate) {
     if (goalAmount <= 0) return 0;
     if (baseMonthlySaving + extraMonthlyInvest <= 0) return Infinity;
 
     const monthlyRate = Math.pow(1 + annualRate, 1 / 12) - 1;
-    const priceGrowth = includePriceGrowth ? PRICE_GROWTH_RATE : 0;
     let balance = 0;
 
     for (let m = 1; m <= 600; m++) {
       const yearIdx = Math.floor((m - 1) / 12);
-      const extraThisMonth = extraMonthlyInvest * Math.pow(1 + priceGrowth, yearIdx);
+      const extraThisMonth = extraMonthlyInvest * Math.pow(1 + extraGrowthRate, yearIdx);
       balance = balance * (1 + monthlyRate) + baseMonthlySaving + extraThisMonth;
       if (balance >= goalAmount) return m;
     }
@@ -229,12 +231,8 @@ window.BWFinance = (function () {
     let currentPackYears = 0;
     let futurePackYears = 0;
 
-    if (input.productType === "cigarette") {
-      dailyPacks = weekly / 7 / 120;
-    } else if (input.productType === "heated") {
-      dailyPacks = weekly / 7 / 130;
-    } else if (input.productType === "dual") {
-      dailyPacks = weekly / 7 / 135;
+    if (PACK_PRICE[input.productType]) {
+      dailyPacks = weekly / 7 / PACK_PRICE[input.productType];
     }
 
     currentPackYears = dailyPacks * yearsSmoked;
@@ -272,7 +270,7 @@ window.BWFinance = (function () {
     if (fv >= 2000000) {
       return {
         title: "行走的頭期款焚化爐",
-        summary: `若持續目前的${productLabel}與連帶開銷，未來 ${horizon} 年默默燒掉的機會成本，已經直接等於一筆買房頭期款。現在把這筆錢轉去定期定額，就是你翻轉資產最快的一步。`,
+        summary: `若持續目前的${productLabel}與連帶開銷，未來 ${horizon} 年的機會成本約 ${formatWan(fv)}，規模可能足以支應一筆買房頭期款。把這筆錢轉為定期定額，是累積資產的具體一步。`,
       };
     }
     if (savingsShare >= 0.45) {
@@ -280,9 +278,9 @@ window.BWFinance = (function () {
       const summaryText =
         baseSaving <= 0
           ? `你目前每月還沒存下固定存款，但光是${productLabel}與順手消費就一直在失血。先從戒掉這口菸開始，就是你零門檻存下第一筆投資本金的最快方式。`
-          : `你的抽菸相關支出已經相當於每月儲蓄金額的 ${Math.round(savingsShare * 100)}%，等於辛辛苦苦存的錢有一大半都在冒煙。只要堵住這個破口，理財速度立刻翻倍。`;
+          : `你的吸菸相關支出相當於每月儲蓄金額的 ${Math.round(savingsShare * 100)}%。如果完全戒除並把這筆錢存下來，每月可存金額約可增加 ${Math.round(savingsShare * 100)}%。`;
       return {
-        title: "存款冒煙警報｜一半儲蓄都抽掉了",
+        title: "存款冒煙警報｜菸錢正在拖慢儲蓄",
         summary: summaryText,
       };
     }
@@ -330,19 +328,24 @@ window.BWFinance = (function () {
     const effectiveRate =
       basis === "real" ? (1 + profile.rate) / (1 + INFLATION_RATE) - 1 : profile.rate;
 
+    // 戒菸資金的年成長率；實質口徑須再扣除通膨
+    const nominalGrowth = input.includePriceGrowth ? PRICE_GROWTH_RATE : 0;
+    const extraGrowthRate =
+      basis === "real" ? (1 + nominalGrowth) / (1 + INFLATION_RATE) - 1 : nominalGrowth;
+
     const monthsWithoutQuit = monthsToReachGoal(
       goalAmount,
       baseMonthlySaving,
       0,
       effectiveRate,
-      false
+      0
     );
     const monthsWithQuit = monthsToReachGoal(
       goalAmount,
       baseMonthlySaving,
       mainSim.parts.saved.total,
       effectiveRate,
-      basis === "nominal" && input.includePriceGrowth
+      extraGrowthRate
     );
 
     const monthsSaved =
@@ -368,7 +371,7 @@ window.BWFinance = (function () {
     const nMonths = (Number(input.horizon) || 20) * 12;
     const rMonthly = Math.pow(1 + effectiveRate, 1 / 12) - 1;
     const requiredPmt =
-      rMonthly > 0
+      Math.abs(rMonthly) > 1e-12 // 實質報酬率可能為負（如定存低於通膨），公式仍適用；僅 r = 0 時改用平均分攤
         ? (goalAmount * rMonthly) / (Math.pow(1 + rMonthly, nMonths) - 1)
         : goalAmount / nMonths;
 
@@ -455,6 +458,7 @@ window.BWFinance = (function () {
 
   return {
     PRODUCT_META,
+    PACK_PRICE,
     INVEST_PROFILES,
     INFLATION_RATE,
     runFullAnalysis,

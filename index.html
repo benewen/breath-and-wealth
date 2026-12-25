@@ -365,7 +365,7 @@
                 <span>NT$ 3,500+</span>
               </div>
               <div class="live-hint" id="weeklySpendHint">
-                約等同每月 NT$ 2,600（以每包 120 元換算，約每日 0.7 包）
+                約等同每月 NT$ 2,600（以每包 150 元換算，約每日 0.6 包）
               </div>
             </div>
 
@@ -630,6 +630,7 @@
           </div>
 
           <!-- Wizard Navigation -->
+          <p class="quiz-error" id="quizError" role="alert"></p>
           <div class="quiz-nav">
             <button type="button" class="btn btn-ghost" id="btnPrevStep">上一步</button>
             <div class="step-dots" id="stepDots" aria-hidden="true"></div>
@@ -730,7 +731,7 @@
           <div class="two-col-grid">
             <section class="report-card">
               <h2 class="section-title">不同理財工具 <span class="js-horizon">20</span> 年後差距</h2>
-              <p class="section-desc">同樣把省下來的錢存起來，工具選對效果差好幾倍。</p>
+              <p class="section-desc" id="compareDesc"></p>
               <div class="chart-stage compact" id="compareChartContainer"></div>
             </section>
 
@@ -830,7 +831,9 @@
             <ul class="pillar-points compact-points">
               <li><strong>投資報酬率：</strong>定存 1.7%、債券 4.2%、大盤 ETF 7.0%、成長股 9.5%，為本組設定的固定情境，不是歷史績效或預測。定存可對照<a href="https://rate.bot.com.tw/twd/2026-01-01" target="_blank" rel="noopener">臺灣銀行 2026/1/1 牌告</a>一年期定期儲蓄存款固定利率 1.725%。</li>
               <li><strong>通膨與菸價漲幅：</strong>兩者各假設每年 2%。通膨可對照<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/235723/news11412.pdf" target="_blank" rel="noopener">主計總處</a>公布的 2025 年平均 CPI 漲幅 1.66%；菸價漲幅為本組假設。</li>
-              <li><strong>吸菸體保費差額：</strong>基本保障每年 3,600 元、完整保障每年 7,200 元，為本組估計，實際依年齡、性別、保額與保單而異。</li>
+              <li><strong>吸菸體保費差額：</strong>基本保障每年 3,600 元、完整保障每年 7,200 元，為本組估計，實際依年齡、性別、保額與保單而異。計算上從完全戒除的第 1 個月起計入節省；實務上通常須停用 12 個月以上並重新核保，因此結果會略為高估。</li>
+              <li><strong>減量模擬：</strong>菸品、連帶消費與照護費依減量比例計入節省；主機花費只計入減量比例的一半，因為減量時仍需保留主機；保費差額須完全戒除才計入。</li>
+              <li><strong>每包價格：</strong>紙菸 150 元、加熱菸 130 元、雙重使用平均 140 元，為本組假設，只用於換算每日包數與包年數，不影響金額試算。</li>
               <li><strong>日常照護：</strong>每月 150 元，為本組估計。</li>
               <li><strong>未計入：</strong>投資手續費、稅負與市場波動。</li>
             </ul>
@@ -902,7 +905,7 @@
       </div>
 
       <div class="cine-param-row">
-        <label for="cineDailySpendInput">每日菸品支出假設（元／日）</label>
+        <label for="cineDailySpendInput">每日菸品支出假設（50～1,000 元／日）</label>
         <input type="number" id="cineDailySpendInput" min="50" max="1000" step="10" value="150" class="cine-num-input" />
       </div>
 

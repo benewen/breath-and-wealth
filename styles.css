@@ -1606,6 +1606,21 @@ body {
   font-weight: 500;
 }
 
+/* Quiz Validation */
+.quiz-error {
+  margin: 20px 0 0;
+  font-size: 0.88rem;
+  color: var(--ember);
+}
+
+.quiz-error:empty {
+  display: none;
+}
+
+.pillar-points a {
+  color: var(--gold);
+}
+
 /* Calculation Notes */
 #calcNotes {
   scroll-margin-top: 90px;

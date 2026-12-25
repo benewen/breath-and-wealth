@@ -246,6 +246,10 @@
       simState.dailySpend = v;
       updateSceneThree(false);
     });
+    // 離開欄位時，把超出範圍的輸入改為實際採用的數字，避免畫面與計算不一致
+    dailySpendInput.addEventListener("change", () => {
+      dailySpendInput.value = simState.dailySpend;
+    });
   }
 
   const realBasisToggle = document.getElementById("cineRealBasisToggle");

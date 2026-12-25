@@ -15,13 +15,22 @@
     "個人夢想財務目標",
   ];
 
+  const FIELD_NAMES = {
+    age: "年齡",
+    weeklySpend: "每週菸品支出",
+    yearsSmoked: "使用年數",
+    annualDevice: "每年主機花費",
+    monthlySaving: "每月儲蓄",
+    goalAmount: "目標金額",
+  };
+
   // 課堂展示用一鍵情境預設
   const DEMO_PRESETS = {
     office: {
       productType: "cigarette",
       age: 28,
       horizon: 20,
-      weeklySpend: 840, // 每日約 1 包 (120 * 7)
+      weeklySpend: 840, // 以每包 150 元計，每日約 0.8 包
       yearsSmoked: 6,
       annualDevice: 0,
       companionWeekly: 350,
@@ -133,6 +142,7 @@
   }
 
   function updateStepUI() {
+    document.getElementById("quizError").textContent = "";
     document.querySelectorAll(".quiz-step").forEach((el) => {
       const stepNum = Number(el.dataset.step);
       el.classList.toggle("is-active", stepNum === state.currentStep);
@@ -166,18 +176,18 @@
     const productType = getSelectedRadio("productType") || "cigarette";
     const spend = Math.max(0, Number(inputWeeklySpend.value) || 0);
     const monthly = Math.round((spend * 52) / 12);
+    const packPrice = window.BWFinance.PACK_PRICE[productType];
+    const dailyPacks = packPrice ? (spend / 7 / packPrice).toFixed(1) : null;
 
     if (productType === "cigarette") {
-      const dailyPacks = (spend / 7 / 120).toFixed(1);
       step2Subtitle.textContent = "請估計每週購買紙菸的總花費（目前台灣市售紙菸每包約 100～150 元）。";
-      weeklySpendHint.textContent = `約等同每月 NT$ ${monthly.toLocaleString("zh-TW")}（以每包 120 元換算，約每日 ${dailyPacks} 包）`;
+      weeklySpendHint.textContent = `約等同每月 NT$ ${monthly.toLocaleString("zh-TW")}（以每包 ${packPrice} 元換算，約每日 ${dailyPacks} 包）`;
       if (deviceCostGroup) deviceCostGroup.style.display = "none";
       if (step2ExtraRow) step2ExtraRow.classList.remove("cols-2");
       inputAnnualDevice.value = 0;
     } else if (productType === "heated") {
-      const dailyPacks = (spend / 7 / 130).toFixed(1);
       step2Subtitle.textContent = "請估計每週購買加熱菸專用菸草柱的花費，並在下方估計加熱主機的年均換新費用。";
-      weeklySpendHint.textContent = `約等同每月 NT$ ${monthly.toLocaleString("zh-TW")}（以每包菸草柱 130 元估算，約每日 ${dailyPacks} 包）`;
+      weeklySpendHint.textContent = `約等同每月 NT$ ${monthly.toLocaleString("zh-TW")}（以每包菸草柱 ${packPrice} 元估算，約每日 ${dailyPacks} 包）`;
       if (deviceCostGroup) deviceCostGroup.style.display = "flex";
       if (step2ExtraRow) step2ExtraRow.classList.add("cols-2");
       if (deviceCostLabel) deviceCostLabel.textContent = "加熱器主機花費（每年估計）";
@@ -192,7 +202,7 @@
       deviceCostHelp.textContent = "可換彈式主機、霧化芯或配件費用（若全用拋棄式可填 0 元）。";
     } else {
       step2Subtitle.textContent = "請加總每週購買紙菸與加熱菸／電子菸的合計花費。";
-      weeklySpendHint.textContent = `約等同每月 NT$ ${monthly.toLocaleString("zh-TW")}（雙重使用者的隱性總花費通常高於單一菸品）`;
+      weeklySpendHint.textContent = `約等同每月 NT$ ${monthly.toLocaleString("zh-TW")}（以每包平均 ${packPrice} 元估算，約每日 ${dailyPacks} 包）`;
       if (deviceCostGroup) deviceCostGroup.style.display = "flex";
       if (step2ExtraRow) step2ExtraRow.classList.add("cols-2");
       if (deviceCostLabel) deviceCostLabel.textContent = "加熱器／電子菸主機花費（每年估計）";
@@ -322,6 +332,9 @@
     window.BWCharts.renderWealthChart(document.getElementById("wealthChartContainer"), analysis);
     window.BWCharts.renderComparisonChart(document.getElementById("compareChartContainer"), analysis);
 
+    const compared = analysis.comparisons.map((c) => c.value);
+    document.getElementById("compareDesc").textContent = `同樣的投入金額，${input.horizon} 年後最高與最低情境相差 ${(Math.max(...compared) / Math.min(...compared)).toFixed(1)} 倍；報酬率越高，波動風險也越大。`;
+
     const growthNote = input.includePriceGrowth
       ? "已納入菸稅／物價年均 +2% 溫和調漲。"
       : "以目前菸價固定不變試算。";
@@ -349,7 +362,10 @@
         name: "主機汰換與週邊耗材攤提",
         amount: full.device,
         color: "#d8b77a",
-        note: "加熱器／霧化器或相關配件年均折舊",
+        note:
+          state.reductionRatio < 1
+            ? "加熱器／霧化器或相關配件年均折舊；減量時仍需保留主機，因此只計入減量比例一半的節省"
+            : "加熱器／霧化器或相關配件年均折舊",
       },
       {
         name: "壽險／醫療險「吸菸體」保費差額",
@@ -580,7 +596,7 @@
     document.getElementById("phPillarMetrics").innerHTML = `
       <div class="pillar-metric-item">
         <span class="pillar-metric-lbl">菸害防制法狀態</span>
-        <span class="pillar-metric-val" style="color:${h.product.isBannedInTW ? "#ff704d" : "#f5f2ec"};">${h.product.isBannedInTW ? "台灣全面禁止" : "嚴格管制菸品"}</span>
+        <span class="pillar-metric-val" style="color:${h.product.isBannedInTW || input.productType === "dual" ? "#ff704d" : "#f5f2ec"};">${h.product.isBannedInTW ? "台灣全面禁止" : input.productType === "dual" ? "電子菸全面禁止，其他菸品嚴格管制" : "嚴格管制菸品"}</span>
       </div>
       <div class="pillar-metric-item">
         <span class="pillar-metric-lbl">免費戒菸專線</span>
@@ -591,14 +607,16 @@
     const lawBullet =
       input.productType === "vape"
         ? "<li><strong>台灣現行法規重點：</strong>依 2023 年修正施行之《菸害防制法》，電子菸屬「類菸品」<strong>全面禁止製造、輸入、販賣及使用</strong>，使用者可處 NT$ 2,000～10,000 罰鍰。</li>"
-        : input.productType === "heated" || input.productType === "dual"
+        : input.productType === "dual"
+        ? "<li><strong>混用時的法規提醒：</strong>如果其中包含電子菸，依《菸害防制法》使用者可處 NT$ 2,000～10,000 罰鍰；加熱菸屬指定菸品，未經健康風險評估審查通過不得販售或攜帶入境。</li>"
+        : input.productType === "heated"
         ? "<li><strong>新型態菸品法規：</strong>加熱菸屬指定菸品，未經衛福部健康風險評估審查通過不得販售與攜帶入境；違規攜帶最高面臨高額罰鍰。</li>"
         : "<li><strong>二手菸與三手菸外部成本：</strong>吸菸不只影響個人醫療支出，殘留於衣物與室內環境的三手菸亦會增加家人與兒童呼吸道過敏風險。</li>";
 
     document.getElementById("phPillarPoints").innerHTML = `
       ${lawBullet}
       <li><strong>健保與社會醫療負荷：</strong>吸菸相關心血管疾病、中風與肺癌消耗龐大健保資源，且中壯年因病請假或失能將對家庭收入造成雙重打擊。</li>
-      <li><strong>善用「二代戒菸」補助：</strong>全台超過 3,500 家合約院所與藥局提供專業戒菸門診與用藥補助（免收戒菸輔助用藥部分負擔），搭配醫師協助成功率可提升數倍。</li>
+      <li><strong>善用「二代戒菸」補助：</strong>全國近 3,000 家合約醫事機構提供戒菸服務（<a href="https://mohw.gov.tw/cp-16-87064-1.html" target="_blank" rel="noopener">衛福部，2026 年 7 月</a>），可搭配專業人員協助戒菸。</li>
     `;
   }
 
@@ -693,7 +711,37 @@
     }
   });
 
+  // 檢查目前步驟的數字欄位；空白或超出範圍時顯示提示，不自動代換
+  const quizError = document.getElementById("quizError");
+
+  function validateCurrentStep() {
+    const fields = document.querySelectorAll(".quiz-step.is-active input[type=number]");
+    let firstBad = null;
+    fields.forEach((el) => {
+      const min = Number(el.min);
+      const max = Number(el.max);
+      const v = Number(el.value);
+      const bad = el.offsetParent !== null && (el.value.trim() === "" || !Number.isFinite(v) || v < min || v > max);
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (!firstBad) {
+      quizError.textContent = "";
+      return true;
+    }
+    const label = FIELD_NAMES[firstBad.name] || "這個欄位";
+    quizError.textContent = `${label}請填 ${Number(firstBad.min).toLocaleString("zh-TW")} 到 ${Number(firstBad.max).toLocaleString("zh-TW")} 之間的數字。`;
+    firstBad.focus();
+    return false;
+  }
+
+  quizForm.addEventListener("input", () => {
+    quizError.textContent = "";
+    quizForm.querySelectorAll("[aria-invalid=true]").forEach((el) => el.setAttribute("aria-invalid", "false"));
+  });
+
   btnNext.addEventListener("click", () => {
+    if (!validateCurrentStep()) return;
     if (state.currentStep < TOTAL_STEPS) {
       state.currentStep += 1;
       updateStepUI();
