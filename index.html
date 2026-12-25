@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breath &amp; Wealth｜如果當初，你沒有點燃那支菸</title>
+  <meta name="description" content="結合財務金融、呼吸治療、公共衛生的跨領域互動式人生模擬器。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="cinematic-home.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btnHome" aria-label="回到首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18" />
+            <path d="M12 7c-3.5 0-6 2.5-6 6.5S8.2 20 10.5 20" />
+            <path d="M12 7c3.5 0 6 2.5 6 6.5S15.8 20 13.5 20" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Breath &amp; Wealth</span>
+          <span class="brand-sub">跨領域財務與健康評估</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions" id="topbarActions">
+        <span class="topbar-tag">財金 · 呼吸治療 · 公共衛生</span>
+        <nav class="cine-nav-links" aria-label="主導覽">
+          <button type="button" class="cine-nav-btn" id="btnOpenAbout">關於我們</button>
+          <button type="button" class="cine-nav-btn" id="btnOpenMenu" aria-haspopup="dialog" aria-controls="cineMenuOverlay">
+            <span>選單</span>
+            <span class="cine-menu-lines" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </nav>
+      </div>
+    </div>
+    <div class="progress-rail" id="progressRail" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== VIEW 1: CINEMATIC SCROLLYTELLING HOME (PHASE 1) ==================== -->
+    <section class="view view-welcome is-active" id="viewWelcome">
+      <div class="cine-story" id="cineStory">
+        <div class="cine-grain" aria-hidden="true"></div>
+        <canvas class="cine-particles" id="cineParticles" aria-hidden="true"></canvas>
+
+        <!-- SCENE 01｜如果當初 -->
+        <section class="scene-one" id="sceneOne" aria-label="第一幕：如果當初">
+          <div class="scene-one-media" id="sceneOneMedia">
+            <img
+              src="assets/hero-cigarette.jpg"
+              alt="黑暗中緩緩燃燒的香菸與飄散煙霧微距攝影"
+              class="scene-one-photo"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div class="scene-one-vignette" aria-hidden="true"></div>
+            <div class="scene-one-ember" aria-hidden="true"></div>
+          </div>
+
+          <div class="scene-one-content">
+            <div class="scene-one-copy">
+              <h1 class="cine-hero-title">
+                <span class="line">如果當初，</span>
+                <span class="line">你沒有點燃那支菸。</span>
+              </h1>
+              <p class="cine-hero-sub">現在的你，會在哪裡？</p>
+
+              <div class="cine-cta-block">
+                <button type="button" class="cine-primary-cta" id="btnStartQuiz">
+                  <span>看見另一種人生</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </button>
+                <span class="cine-cta-meta">60 秒 · 免登入</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="scroll-cue" id="btnScrollToScene2" aria-label="向下探索第二幕">
+            <span class="scroll-cue-label">向下探索</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </button>
+        </section>
+
+        <!-- SCENE 02｜消失的金錢 -->
+        <section class="scene-two" id="sceneTwo" aria-label="第二幕：消失的金錢">
+          <div class="scene-two-sticky" id="sceneTwoSticky">
+            <div class="scene-two-ambient" aria-hidden="true"></div>
+
+            <div class="scene-two-inner">
+              <div class="narrative-beats">
+                <p class="beat-line" data-beat="1">一天，一包菸。</p>
+                <p class="beat-line" data-beat="2">一年，365 包。</p>
+                <p class="beat-line" data-beat="3">二十年後……</p>
+              </div>
+
+              <div class="amount-stage" id="amountStage">
+                <div class="monument-figure" aria-live="polite">
+                  <span class="currency-prefix">NT$</span><span id="sceneTwoCounter">0</span>
+                </div>
+                <p class="amount-caption">光是菸錢，就可能超過一百萬元。</p>
+                <button type="button" class="formula-trigger" id="btnOpenFormula">
+                  查看計算方式 ↗
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCENE 03｜時間的價值 -->
+        <section class="scene-three" id="sceneThree" aria-label="第三幕：時間的價值">
+          <div class="scene-three-bg" id="sceneThreeBg" aria-hidden="true">
+            <img
+              src="assets/scene03-golden-life.jpg"
+              alt="溫暖金色晨昏光影下的極簡海景露台"
+              class="scene-three-photo"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="scene-three-scrim"></div>
+          </div>
+
+          <div class="scene-three-inner">
+            <header class="scene-editorial-head" data-reveal>
+              <h2 class="cine-section-title">而這，還沒有算上時間的價值。</h2>
+              <p class="cine-section-sub">如果把同樣的錢，留給未來的自己？</p>
+            </header>
+
+            <div class="compound-stage" data-reveal>
+              <div class="compound-amount" aria-live="polite">
+                <span class="currency-prefix">NT$</span><span id="sceneThreeAmount">2,377,507</span>
+              </div>
+              <p class="compound-meta" id="sceneThreeMeta">
+                大盤指數 ETF（年化 7.0%）· 累計投入 NT$ 1,095,000 · 時間複利 +NT$ 1,282,507
+              </p>
+
+              <!-- Minimalist Single-Focus SVG Asset Curve -->
+              <div class="compound-curve-wrap" id="sceneThreeCurveWrap" aria-label="資產長期成長曲線圖"></div>
+
+              <!-- Refined Discrete Time Slider (5 / 10 / 20 / 30 / 40 年) -->
+              <div class="time-slider-block">
+                <div class="time-slider-track-wrap">
+                  <input
+                    type="range"
+                    id="sceneThreeYearSlider"
+                    min="0"
+                    max="4"
+                    step="1"
+                    value="2"
+                    class="cine-range"
+                    aria-label="選擇投資年數"
+                  />
+                </div>
+                <div class="time-stops" role="group" aria-label="快速切換投資年數">
+                  <button type="button" class="time-stop" data-year-idx="0">5 年</button>
+                  <button type="button" class="time-stop" data-year-idx="1">10 年</button>
+                  <button type="button" class="time-stop is-active" data-year-idx="2">20 年</button>
+                  <button type="button" class="time-stop" data-year-idx="3">30 年</button>
+                  <button type="button" class="time-stop" data-year-idx="4">40 年</button>
+                </div>
+              </div>
+
+              <div class="disclosure-row">
+                <button type="button" class="formula-trigger" id="btnOpenInvestSettings">調整投資條件 ↗</button>
+                <button type="button" class="formula-trigger" id="btnOpenAssumptions">查看計算假設 ↗</button>
+              </div>
+              <p class="scene-micro-note">
+                情境模擬採每月底定期投入假設，投資具有市場波動風險，不保證獲利。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCENE 04｜呼吸的代價 -->
+        <section class="scene-four" id="sceneFour" aria-label="第四幕：呼吸的代價">
+          <div class="scene-four-visual" aria-hidden="true">
+            <img
+              src="assets/scene04-lungs.jpg"
+              alt="由微弱光線與半透明煙霧構成的呼吸肺部藝術意象"
+              class="scene-four-lungs"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="scene-four-scrim"></div>
+          </div>
+
+          <div class="scene-four-inner">
+            <div class="breath-lines" data-reveal>
+              <h2 class="cine-section-title breath-title">
+                <span class="line">有些代價，可以用錢計算。</span>
+                <span class="line line-delay">有些，藏在每一次呼吸裡。</span>
+              </h2>
+            </div>
+
+            <nav class="tobacco-links" aria-label="探索不同菸品的健康風險" data-reveal>
+              <button type="button" class="tobacco-entry" data-health-topic="cigarette">
+                <span>紙菸</span><span class="entry-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="tobacco-entry" data-health-topic="heated">
+                <span>加熱菸</span><span class="entry-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="tobacco-entry" data-health-topic="vape">
+                <span>電子菸</span><span class="entry-arrow" aria-hidden="true">↗</span>
+              </button>
+            </nav>
+
+            <p class="scene-micro-note scene-four-note">
+              資訊彙整自 WHO 世界衛生組織、衛生福利部國民健康署與美國 CDC 公開資料，不作為個人醫療診斷。
+            </p>
+          </div>
+        </section>
+
+        <!-- SCENE 05｜另一種人生 -->
+        <section class="scene-five" id="sceneFive" aria-label="第五幕：另一種人生">
+          <div class="scene-five-bg" aria-hidden="true">
+            <img
+              src="assets/scene05-dawn.jpg"
+              alt="清晨海邊站在日出微光下的遼闊背影"
+              class="scene-five-photo"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="scene-five-scrim"></div>
+          </div>
+
+          <div class="scene-five-inner" data-reveal>
+            <h2 class="cine-finale-title">現在，換你了。</h2>
+            <p class="cine-finale-copy">
+              <span class="line">如果把過去的每一支菸，換成另一種可能。</span>
+              <span class="line">你的人生，會差多少？</span>
+            </p>
+
+            <div class="cine-finale-cta">
+              <button type="button" class="cine-primary-cta cine-finale-btn" id="btnFinaleStartQuiz">
+                <span>揭曉我的平行人生</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <span class="cine-cta-meta">約 60 秒完成 · 免費 · 無須登入</span>
+            </div>
+          </div>
+
+          <footer class="cine-footer">
+            <div class="cine-footer-inner">
+              <span class="cine-footer-brand">Breath &amp; Wealth</span>
+              <div class="cine-footer-links">
+                <button type="button" class="footer-text-btn" id="btnFooterAbout">關於我們</button>
+                <button type="button" class="footer-text-btn" id="btnFooterAssumptions">計算假設</button>
+                <button type="button" class="footer-text-btn" data-health-topic="cigarette">研究依據</button>
+                <span class="footer-hotline">免費戒菸專線 0800-636363</span>
+              </div>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUESTIONNAIRE WIZARD ==================== -->
+    <section class="view view-quiz" id="viewQuiz" aria-live="polite">
+      <div class="quiz-container">
+        <div class="quiz-meta">
+          <span class="step-indicator" id="stepIndicator">STEP 01 / 06</span>
+          <span class="step-category" id="stepCategory">使用類型與背景</span>
+        </div>
+
+        <form id="quizForm" novalidate>
+          <!-- STEP 1: Product Type & Age / Horizon -->
+          <div class="quiz-step is-active" data-step="1">
+            <h2 class="q-title">老實說，你平常都抽哪一種？</h2>
+            <p class="q-subtitle">不同菸品的耗材花費結構、呼吸系統影響與台灣法規規範各不相同。</p>
+
+            <div class="option-grid cols-2" role="radiogroup" aria-label="主要菸品類型">
+              <label class="select-card">
+                <input type="radio" name="productType" value="cigarette" checked />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">傳統紙菸</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">以包計算，含焦油、一氧化碳與燃燒微粒</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="productType" value="heated" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">加熱菸（加熱式菸品）</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">需購買主機與專用菸草柱，仍含尼古丁與氣膠</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="productType" value="vape" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">電子菸（霧化器／拋棄式）</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">菸彈、菸油或拋棄式，台灣現行法規全面禁止</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="productType" value="dual" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">雙重／混合使用</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">同時交替使用紙菸與加熱菸或電子菸</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field-row cols-2 mt-lg">
+              <div class="field-group">
+                <label class="field-label" for="inputAge">目前年齡</label>
+                <div class="input-unit">
+                  <input type="number" id="inputAge" name="age" min="16" max="80" value="25" required />
+                  <span>歲</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="inputHorizon">財務規劃年限</label>
+                <div class="segmented" role="radiogroup" aria-label="財務規劃年限">
+                  <label><input type="radio" name="horizon" value="5" /><span>5 年</span></label>
+                  <label><input type="radio" name="horizon" value="10" /><span>10 年</span></label>
+                  <label><input type="radio" name="horizon" value="20" checked /><span>20 年</span></label>
+                  <label><input type="radio" name="horizon" value="30" /><span>30 年</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Weekly Spending & Smoking History -->
+          <div class="quiz-step" data-step="2">
+            <h2 class="q-title" id="step2Title">一個禮拜大概花多少錢在菸上？</h2>
+            <p class="q-subtitle" id="step2Subtitle">請估計每週購買菸品（含菸包、菸草柱或菸彈／拋棄式）的總花費。</p>
+
+            <div class="slider-card">
+              <div class="slider-top">
+                <span class="slider-label">每週菸品支出</span>
+                <div class="slider-value-wrap">
+                  <span class="currency">NT$</span>
+                  <input type="number" id="inputWeeklySpend" name="weeklySpend" min="50" max="15000" step="10" value="600" class="inline-number" />
+                  <span class="per-unit">/ 週</span>
+                </div>
+              </div>
+              <input type="range" id="rangeWeeklySpend" min="100" max="3500" step="50" value="600" class="styled-range" />
+              <div class="range-ticks">
+                <span>NT$ 100</span>
+                <span>NT$ 1,000</span>
+                <span>NT$ 2,000</span>
+                <span>NT$ 3,500+</span>
+              </div>
+              <div class="live-hint" id="weeklySpendHint">
+                約等同每月 NT$ 2,600（以每包 120 元換算，約每日 0.7 包）
+              </div>
+            </div>
+
+            <div class="field-row cols-2 mt-lg" id="step2ExtraRow">
+              <div class="field-group">
+                <label class="field-label" for="inputYearsSmoked">目前已持續使用幾年？</label>
+                <div class="input-unit">
+                  <input type="number" id="inputYearsSmoked" name="yearsSmoked" min="0" max="60" step="0.5" value="3" />
+                  <span>年</span>
+                </div>
+                <span class="field-help">用於評估呼吸治療之長期暴露風險</span>
+              </div>
+
+              <div class="field-group" id="deviceCostGroup" style="display: none;">
+                <label class="field-label" for="inputAnnualDevice" id="deviceCostLabel">加熱器／電子菸主機花費（每年估計）</label>
+                <div class="input-unit">
+                  <input type="number" id="inputAnnualDevice" name="annualDevice" min="0" max="30000" step="100" value="0" />
+                  <span>元/年</span>
+                </div>
+                <span class="field-help" id="deviceCostHelp">例如加熱主機、霧化桿或霧化芯的換新花費（若只用拋棄式可填 0）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Companion Spending & Price Inflation -->
+          <div class="quiz-step" data-step="3">
+            <h2 class="q-title">買菸時，手會不會順便抓一杯咖啡或飲料？</h2>
+            <p class="q-subtitle">實務觀察顯示，購買菸品常伴隨超商咖啡、提神飲料、口香糖、打火機或潔牙用品等連帶開銷。</p>
+
+            <div class="option-grid cols-2" role="radiogroup" aria-label="每週連帶消費">
+              <label class="select-card">
+                <input type="radio" name="companionWeekly" value="0" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">幾乎沒有</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">NT$ 0 / 週｜只買菸品本身</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="companionWeekly" value="150" checked />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">偶爾順手買</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">約 NT$ 150 / 週｜口香糖、打火機或幾杯飲料</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="companionWeekly" value="350" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">固定搭配飲品</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">約 NT$ 350 / 週｜幾乎天天一杯超商咖啡或茶飲</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="companionWeekly" value="600" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">高頻率連帶消費</span>
+                    <span class="card-check" aria-hidden="true"></span>
+                  </span>
+                  <span class="card-note">約 NT$ 600 / 週｜飲品、口腔護理與社交附帶開銷</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="callout-box mt-lg">
+              <div class="callout-head">
+                <label class="toggle-row" for="chkPriceGrowth">
+                  <input type="checkbox" id="chkPriceGrowth" name="includePriceGrowth" checked />
+                  <span class="toggle-switch" aria-hidden="true"></span>
+                  <span class="toggle-text">
+                    <strong>納入未來菸稅／售價溫和調漲（年均 +2%）</strong>
+                    <small>考量公共衛生「以價制量」政策趨勢與一般物價通膨，評估結果更貼近真實。</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Financial Baseline & Insurance -->
+          <div class="quiz-step" data-step="4">
+            <h2 class="q-title">現在每個月存得下多少？有買保險嗎？</h2>
+            <p class="q-subtitle">將抽菸支出放進您的整體收支與保費結構，才能精準評估對個人財務進度的真實影響。</p>
+
+            <div class="slider-card">
+              <div class="slider-top">
+                <span class="slider-label">目前每月大約可存下（或投入理財）</span>
+                <div class="slider-value-wrap">
+                  <span class="currency">NT$</span>
+                  <input type="number" id="inputMonthlySaving" name="monthlySaving" min="0" max="200000" step="500" value="8000" class="inline-number" />
+                  <span class="per-unit">/ 月</span>
+                </div>
+              </div>
+              <input type="range" id="rangeMonthlySaving" min="0" max="50000" step="1000" value="8000" class="styled-range" />
+              <div class="range-ticks">
+                <span>NT$ 0（月光族）</span>
+                <span>NT$ 10,000</span>
+                <span>NT$ 25,000</span>
+                <span>NT$ 50,000+</span>
+              </div>
+            </div>
+
+            <div class="field-group mt-lg">
+              <span class="field-label">是否已投保（或未來計畫投保）個人壽險／重大傷病／醫療險？</span>
+              <div class="option-grid cols-3 mt-sm" role="radiogroup" aria-label="保險狀況">
+                <label class="select-card compact">
+                  <input type="radio" name="insuranceStatus" value="none" />
+                  <span class="card-body">
+                    <span class="card-head">
+                      <span class="card-title">目前沒有</span>
+                      <span class="card-check" aria-hidden="true"></span>
+                    </span>
+                    <span class="card-note">僅計算健保外基本口腔／呼吸道預防保健費</span>
+                  </span>
+                </label>
+
+                <label class="select-card compact">
+                  <input type="radio" name="insuranceStatus" value="basic" checked />
+                  <span class="card-body">
+                    <span class="card-head">
+                      <span class="card-title">基本保障</span>
+                      <span class="card-check" aria-hidden="true"></span>
+                    </span>
+                    <span class="card-note">估計吸菸體與非吸菸體保費年差約 NT$ 3,600</span>
+                  </span>
+                </label>
+
+                <label class="select-card compact">
+                  <input type="radio" name="insuranceStatus" value="comprehensive" />
+                  <span class="card-body">
+                    <span class="card-head">
+                      <span class="card-title">完整壽險與醫療險</span>
+                      <span class="card-check" aria-hidden="true"></span>
+                    </span>
+                    <span class="card-note">估計吸菸體與非吸菸體保費年差約 NT$ 7,200</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: Investment Profile -->
+          <div class="quiz-step" data-step="5">
+            <h2 class="q-title">如果省下這筆錢，你敢怎麼讓它幫你賺錢？</h2>
+            <p class="q-subtitle">我們將以該工具的長期歷史平均年化報酬率進行複利模擬，並在報告中同時比較四種工具。</p>
+
+            <div class="option-grid cols-2" role="radiogroup" aria-label="理財風格">
+              <label class="select-card">
+                <input type="radio" name="investProfile" value="deposit" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">保守定存型</span>
+                    <span class="card-badge">年化 ~1.7%</span>
+                  </span>
+                  <span class="card-note">銀行定存／高利活存，幾乎零波動，但較難對抗長期通膨。</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="investProfile" value="bond" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">穩健收息型</span>
+                    <span class="card-badge">年化 ~4.2%</span>
+                  </span>
+                  <span class="card-note">投資等級債券、平衡型基金或高股息標的，波動較溫和。</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="investProfile" value="etf" checked />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">大盤指數 ETF 型</span>
+                    <span class="card-badge">年化 ~7.0%</span>
+                  </span>
+                  <span class="card-note">定期定額投入市值型大盤 ETF（如台股／全球指數），兼顧分散與成長。</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="investProfile" value="equity" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">積極成長股票型</span>
+                    <span class="card-badge">年化 ~9.5%</span>
+                  </span>
+                  <span class="card-note">成長型股票組合，長期複利潛力最高，但須承受較大市場起伏。</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 6: Financial Goal -->
+          <div class="quiz-step" data-step="6">
+            <h2 class="q-title">這筆錢，你最想拿去換哪一個夢想？</h2>
+            <p class="q-subtitle">我們將計算戒菸並轉入投資後，能協助您「提早幾年」完成這項目標。</p>
+
+            <div class="option-grid cols-2" role="radiogroup" aria-label="財務目標">
+              <label class="select-card">
+                <input type="radio" name="goalType" value="travel" data-amount="120000" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">歐洲深度旅遊／質感機車</span>
+                    <span class="card-badge">NT$ 12 萬</span>
+                  </span>
+                  <span class="card-note">短期可達成的生活品質升級目標</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="goalType" value="car" data-amount="750000" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">購入人生第一部汽車</span>
+                    <span class="card-badge">NT$ 75 萬</span>
+                  </span>
+                  <span class="card-note">中期資產配置與交通自主目標</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="goalType" value="first_million" data-amount="1000000" checked />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">累積人生第一桶金</span>
+                    <span class="card-badge">NT$ 100 萬</span>
+                  </span>
+                  <span class="card-note">建立財務安全網與複利起跑點</span>
+                </span>
+              </label>
+
+              <label class="select-card">
+                <input type="radio" name="goalType" value="house" data-amount="2500000" />
+                <span class="card-body">
+                  <span class="card-head">
+                    <span class="card-title">買房頭期款／退休基金</span>
+                    <span class="card-badge">NT$ 250 萬</span>
+                  </span>
+                  <span class="card-note">長期重大人生階段的關鍵資金</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field-group mt-lg">
+              <label class="field-label" for="inputCustomGoal">或自訂您的目標金額（選填，修改即自動套用）</label>
+              <div class="input-unit">
+                <input type="number" id="inputCustomGoal" name="goalAmount" min="30000" max="50000000" step="10000" value="1000000" />
+                <span>元</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wizard Navigation -->
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-ghost" id="btnPrevStep">上一步</button>
+            <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+            <button type="button" class="btn btn-primary" id="btnNextStep">
+              <span id="nextBtnLabel">下一題</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DIAGNOSTIC REPORT (CLEAN EDITORIAL) ==================== -->
+    <section class="view view-report" id="viewReport">
+      <div class="report-container">
+        <!-- Executive Verdict Stage -->
+        <header class="report-hero report-verdict">
+          <div class="verdict-top">
+            <div class="verdict-heading">
+              <div class="eyebrow">你的真實帳單已出爐</div>
+              <h1 class="report-title" id="repPersonaTitle">行走的頭期款焚化爐</h1>
+              <p class="report-summary" id="repPersonaSummary">摘要載入中...</p>
+            </div>
+            <div class="report-hero-actions no-print">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnEditAnswers">重填問卷</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadCsv">匯出 CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPrintReport">存成 PDF</button>
+            </div>
+          </div>
+
+          <!-- 3 Monumental Focal Figures -->
+          <div class="verdict-metrics">
+            <div class="verdict-stat">
+              <span class="verdict-label">未來 <span class="js-horizon">20</span> 年隱性流失</span>
+              <strong class="verdict-num is-ember" id="kpiTotalCost">NT$ 0</strong>
+              <span class="verdict-sub" id="kpiCostBreakdown">折合每月流失</span>
+            </div>
+
+            <div class="verdict-stat verdict-stat-primary">
+              <span class="verdict-label">改投入理財預估累積</span>
+              <strong class="verdict-num is-gold" id="kpiFutureValue">NT$ 0</strong>
+              <span class="verdict-sub" id="kpiWealthSub">生活換算與複利收益</span>
+            </div>
+
+            <div class="verdict-stat">
+              <span class="verdict-label">夢想目標加速</span>
+              <strong class="verdict-num is-emerald" id="kpiGoalAccel">—</strong>
+              <span class="verdict-sub" id="kpiGoalDetail">目標金額達成進度</span>
+            </div>
+          </div>
+
+          <!-- Quiet Inline Simulation Ribbon -->
+          <div class="sim-ribbon no-print">
+            <div class="sim-ribbon-item">
+              <label for="simReductionRange">若改變習慣：<strong id="simReductionLabel">100%（完全戒除）</strong></label>
+              <input type="range" id="simReductionRange" min="25" max="100" step="25" value="100" class="styled-range compact" />
+            </div>
+            <div class="basis-toggle" role="group" aria-label="金額顯示口徑">
+              <button type="button" class="basis-btn is-active" data-basis="nominal">名目金額</button>
+              <button type="button" class="basis-btn" data-basis="real">實質購買力（扣通膨 2%）</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Clean 3-Tab Editorial Switcher -->
+        <nav class="report-tabs no-print" role="tablist" aria-label="報告分頁切換">
+          <button type="button" class="report-tab is-active" role="tab" aria-selected="true" data-report-tab="wealth">
+            01 · 財富差距與資產配置
+          </button>
+          <button type="button" class="report-tab" role="tab" aria-selected="false" data-report-tab="health">
+            02 · 呼吸治療與公衛評估
+          </button>
+          <button type="button" class="report-tab" role="tab" aria-selected="false" data-report-tab="table">
+            03 · 逐年明細與財務指標
+          </button>
+        </nav>
+
+        <!-- ===== REPORT TAB 1: WEALTH & ALLOCATION ===== -->
+        <div class="report-panel is-active" data-report-panel="wealth">
+          <section class="report-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">持續吸菸累計支出 vs. 戒菸投資資產</h2>
+                <p class="section-desc" id="mainChartSubtitle">滑鼠移至曲線上可檢視每一年確切數字。</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot dot-teal"></i>戒菸轉投資資產</span>
+                <span class="legend-item"><i class="dot dot-terracotta"></i>持續吸菸累計成本</span>
+              </div>
+            </div>
+            <div class="chart-stage" id="wealthChartContainer"></div>
+            <div class="chart-footnote" id="wealthChartFootnote"></div>
+          </section>
+
+          <div class="two-col-grid">
+            <section class="report-card">
+              <h2 class="section-title">不同理財工具 <span class="js-horizon">20</span> 年後差距</h2>
+              <p class="section-desc">同樣把省下來的錢存起來，工具選對效果差好幾倍。</p>
+              <div class="chart-stage compact" id="compareChartContainer"></div>
+            </section>
+
+            <section class="report-card">
+              <h2 class="section-title">每個月的錢到底漏去哪裡？</h2>
+              <p class="section-desc">除了菸品本身，連帶消費與保費差額也佔了不小比例。</p>
+              <div class="breakdown-list" id="costBreakdownList"></div>
+              <div class="equiv-box" id="lifeEquivBox"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ===== REPORT TAB 2: RESPIRATORY & PUBLIC HEALTH ===== -->
+        <div class="report-panel" data-report-panel="health">
+          <div class="pillar-grid cols-2-clean">
+            <article class="pillar-card">
+              <div class="pillar-badge badge-resp">呼吸治療視角</div>
+              <h3 class="pillar-title" id="respPillarTitle">氣道與肺功能風險評估</h3>
+              <div class="pillar-metrics" id="respPillarMetrics"></div>
+              <ul class="pillar-points" id="respPillarPoints"></ul>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-badge badge-ph">公共衛生視角</div>
+              <h3 class="pillar-title">台灣法規與免費戒菸資源</h3>
+              <div class="pillar-metrics" id="phPillarMetrics"></div>
+              <ul class="pillar-points" id="phPillarPoints"></ul>
+            </article>
+          </div>
+
+          <section class="report-card">
+            <h2 class="section-title">停止使用後的身體修復時間軸</h2>
+            <p class="section-desc">依據 WHO 與衛生福利部國民健康署衛教資料，身體修復從停下來的第 20 分鐘即開始。</p>
+            <div class="timeline-grid">
+              <div class="timeline-item">
+                <span class="tl-time">20 分鐘</span>
+                <strong>心跳與血壓回穩</strong>
+                <p>血管收縮減緩，心率與血壓逐漸回復穩定區間。</p>
+              </div>
+              <div class="timeline-item">
+                <span class="tl-time">1 ～ 3 個月</span>
+                <strong>纖毛機能與肺活量回升</strong>
+                <p>呼吸道纖毛恢復清除黏液能力，咳嗽與胸悶減少。</p>
+              </div>
+              <div class="timeline-item">
+                <span class="tl-time">1 年</span>
+                <strong>冠心病風險減半</strong>
+                <p>心血管負擔大幅下降，並已累積首筆投資本金。</p>
+              </div>
+              <div class="timeline-item">
+                <span class="tl-time">5 ～ 10 年</span>
+                <strong>重大疾病風險顯著下降</strong>
+                <p>中風與肺癌風險遠低於持續吸菸者，資產進入複利加速期。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== REPORT TAB 3: DETAILED TABLE & FINANCIAL METRICS ===== -->
+        <div class="report-panel" data-report-panel="table">
+          <section class="report-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">核心財務指標摘要</h2>
+                <p class="section-desc">依您的輸入條件推算之儲蓄佔比、累計報酬率與目標反推月存額。</p>
+              </div>
+              <div class="report-tags" id="repProfileTags"></div>
+            </div>
+
+            <div class="mini-kpi-strip">
+              <div class="mini-kpi">
+                <span>佔目前月儲蓄比例</span>
+                <strong id="kpiSavingsShare">0%</strong>
+              </div>
+              <div class="mini-kpi">
+                <span>期末累計投資報酬率 (ROI)</span>
+                <strong id="kpiRoiValue">+0%</strong>
+              </div>
+              <div class="mini-kpi">
+                <span>每月釋放現金流</span>
+                <strong id="kpiMonthlyFree">NT$ 0</strong>
+              </div>
+              <div class="mini-kpi">
+                <span>目標反推月存 (PMT)</span>
+                <strong id="kpiRequiredPmt">NT$ 0</strong>
+              </div>
+            </div>
+
+            <ul class="pillar-points compact-points" id="financePillarPoints"></ul>
+          </section>
+
+          <section class="report-card">
+            <h2 class="section-title">完整逐年財務試算明細表</h2>
+            <p class="section-desc">此明細表與上方「匯出 CSV」下載之試算結果完全一致。</p>
+            <div class="table-wrap">
+              <table class="data-table" id="yearlyTable">
+                <thead>
+                  <tr>
+                    <th>第 N 年</th>
+                    <th>年齡</th>
+                    <th>該年預估吸菸支出</th>
+                    <th>累計吸菸總成本</th>
+                    <th>戒菸轉投資累積資產</th>
+                    <th>其中複利收益</th>
+                  </tr>
+                </thead>
+                <tbody id="yearlyTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <footer class="report-disclaimer standalone-disclaimer">
+          <strong>說明：</strong>本系統為大學跨領域專題（財務金融、呼吸治療、公共衛生）之試算與衛教工具。投資報酬為長期歷史區間情境模擬，不保證實際獲利；吸菸體保費差額為一般區間估算；健康內容不構成個人診斷，戒菸諮詢請撥衛福部免費專線 <strong>0800-636363</strong>。
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scene 03: Investment Conditions Modal (Progressive Disclosure) -->
+  <div class="cine-overlay" id="cineInvestOverlay" role="dialog" aria-modal="true" aria-labelledby="investModalTitle" aria-hidden="true">
+    <div class="cine-modal">
+      <button type="button" class="cine-close" data-close-overlay="cineInvestOverlay" aria-label="關閉視窗">&times;</button>
+      <div class="cine-modal-kicker">INVESTMENT PARAMETERS</div>
+      <h2 class="cine-modal-title" id="investModalTitle">調整投資條件</h2>
+
+      <div class="cine-option-list" role="radiogroup" aria-label="選擇情境投資標的">
+        <label class="cine-radio-row">
+          <input type="radio" name="cineInvestProfile" value="deposit" />
+          <span class="cine-radio-label">
+            <strong>銀行定存</strong>
+            <small>歷史區間假設年化 1.7% · 極低波動</small>
+          </span>
+        </label>
+        <label class="cine-radio-row">
+          <input type="radio" name="cineInvestProfile" value="bond" />
+          <span class="cine-radio-label">
+            <strong>投資級債券／平衡收息</strong>
+            <small>歷史區間假設年化 4.2% · 中低波動</small>
+          </span>
+        </label>
+        <label class="cine-radio-row">
+          <input type="radio" name="cineInvestProfile" value="etf" checked />
+          <span class="cine-radio-label">
+            <strong>市值型大盤指數 ETF</strong>
+            <small>歷史區間假設年化 7.0% · 中度波動（預設）</small>
+          </span>
+        </label>
+        <label class="cine-radio-row">
+          <input type="radio" name="cineInvestProfile" value="equity" />
+          <span class="cine-radio-label">
+            <strong>成長型股票組合</strong>
+            <small>歷史區間假設年化 9.5% · 較高波動</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="cine-param-row">
+        <label for="cineDailySpendInput">每日菸品支出假設（元／日）</label>
+        <input type="number" id="cineDailySpendInput" min="50" max="1000" step="10" value="150" class="cine-num-input" />
+      </div>
+
+      <label class="cine-check-row">
+        <input type="checkbox" id="cineRealBasisToggle" />
+        <span>扣除年通膨率 2.0%，改以「今日實質購買力」呈現</span>
+      </label>
+
+      <p class="cine-modal-note">
+        調整後背景曲線與金額將即時更新。不同資產長期報酬與風險存在顯著差異，不保證未來績效。
+      </p>
+    </div>
+  </div>
+
+  <!-- Scene 03: Calculation Assumptions Modal -->
+  <div class="cine-overlay" id="cineAssumptionOverlay" role="dialog" aria-modal="true" aria-labelledby="assumptionModalTitle" aria-hidden="true">
+    <div class="cine-modal">
+      <button type="button" class="cine-close" data-close-overlay="cineAssumptionOverlay" aria-label="關閉視窗">&times;</button>
+      <div class="cine-modal-kicker">METHODOLOGY &amp; DISCLOSURE</div>
+      <h2 class="cine-modal-title" id="assumptionModalTitle">複利模擬計算假設</h2>
+      <ul class="formula-list">
+        <li><span>投入頻率</span><strong>每月底定期定額投入</strong></li>
+        <li><span>每月投入金額</span><strong>每日支出 × 365 ÷ 12</strong></li>
+        <li><span>月報酬率換算</span><strong>(1 + 年化報酬率)^(1/12) − 1</strong></li>
+        <li><span>稅費與手續費</span><strong>未計入交易手續費、證交稅與配息稅</strong></li>
+        <li><span>通膨處理</span><strong>預設名目口徑（可切換扣除 2% 年通膨）</strong></li>
+      </ul>
+      <p class="cine-modal-note">
+        本工具之年化報酬率僅為長期歷史區間情境假設，實際金融市場存在價格波動與本金虧損風險，不代表未來績效，亦不構成任何投資建議。
+      </p>
+    </div>
+  </div>
+
+  <!-- Scene 04: Health Evidence Side Drawer -->
+  <div class="cine-overlay cine-drawer-backdrop" id="cineHealthOverlay" role="dialog" aria-modal="true" aria-labelledby="healthDrawerTitle" aria-hidden="true">
+    <div class="cine-drawer cine-health-drawer">
+      <button type="button" class="cine-close" data-close-overlay="cineHealthOverlay" aria-label="關閉視窗">&times;</button>
+      <div class="health-drawer-scroll">
+        <div class="cine-modal-kicker">EVIDENCE-BASED HEALTH BRIEF</div>
+        <div class="health-topic-tabs" role="tablist" aria-label="切換菸品類別">
+          <button type="button" class="health-tab is-active" data-health-switch="cigarette">紙菸</button>
+          <button type="button" class="health-tab" data-health-switch="heated">加熱菸</button>
+          <button type="button" class="health-tab" data-health-switch="vape">電子菸</button>
+        </div>
+
+        <h2 class="cine-modal-title" id="healthDrawerTitle">傳統紙菸</h2>
+        <p class="health-lead" id="healthDrawerLead"></p>
+
+        <div class="health-sections" id="healthDrawerBody"></div>
+
+        <div class="health-support-box">
+          <strong>想減量或停下來，不必只靠意志力</strong>
+          <p>衛生福利部國民健康署提供「二代戒菸」合約院所與藥局輔助用藥補助，免收戒菸輔助用藥部分負擔；亦可撥打免費專線 <strong>0800-636363</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formula Explanation Modal (Progressive Disclosure for Scene 02) -->
+  <div class="cine-overlay" id="cineFormulaOverlay" role="dialog" aria-modal="true" aria-labelledby="formulaModalTitle" aria-hidden="true">
+    <div class="cine-modal">
+      <button type="button" class="cine-close" data-close-overlay="cineFormulaOverlay" aria-label="關閉視窗">&times;</button>
+      <div class="cine-modal-kicker">CALCULATION BASIS</div>
+      <h2 class="cine-modal-title" id="formulaModalTitle">二十年菸錢計算方式</h2>
+      <ul class="formula-list">
+        <li><span>每日使用量</span><strong>每日 1 包</strong></li>
+        <li><span>單包價格假設</span><strong>新台幣 150 元</strong></li>
+        <li><span>每年天數</span><strong>365 天</strong></li>
+        <li><span>持續期間</span><strong>20 年（假設價格固定）</strong></li>
+      </ul>
+      <div class="formula-equation">150 × 365 × 20 = NT$ 1,095,000</div>
+      <p class="cine-modal-note">
+        此處僅計算單純購菸支出，尚未計入未來菸稅調漲、通膨、順手連帶消費、保費差額或投資複利機會成本。
+      </p>
+    </div>
+  </div>
+
+  <!-- About Modal (Relocated Discipline Context) -->
+  <div class="cine-overlay" id="cineAboutOverlay" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" aria-hidden="true">
+    <div class="cine-modal">
+      <button type="button" class="cine-close" data-close-overlay="cineAboutOverlay" aria-label="關閉視窗">&times;</button>
+      <div class="cine-modal-kicker">ABOUT BREATH &amp; WEALTH</div>
+      <h2 class="cine-modal-title" id="aboutModalTitle">跨領域互動式人生模擬器</h2>
+      <p class="cine-modal-note" style="margin-top:0;color:rgba(245,242,236,0.78);font-size:0.88rem;">
+        Breath &amp; Wealth 結合<strong>財務金融</strong>、<strong>呼吸治療</strong>與<strong>公共衛生</strong>三個視角，不以說教或恐嚇為目的，而是用具體的時間與金錢尺度，陪你看見另一個平行人生的可能性。
+      </p>
+      <ul class="formula-list" style="margin-top:20px;">
+        <li><span>財務金融</span><strong>現金流、機會成本與長期複利</strong></li>
+        <li><span>呼吸治療</span><strong>氣道暴露、包年數與身體修復時程</strong></li>
+        <li><span>公共衛生</span><strong>台灣菸害防制法規與二代戒菸資源</strong></li>
+      </ul>
+      <p class="cine-modal-note">
+        免費戒菸諮詢專線：<strong>0800-636363</strong>（衛生福利部國民健康署）。
+      </p>
+    </div>
+  </div>
+
+  <!-- Minimal Side Navigation Drawer -->
+  <div class="cine-overlay cine-drawer-backdrop" id="cineMenuOverlay" role="dialog" aria-modal="true" aria-label="網站選單" aria-hidden="true">
+    <div class="cine-drawer">
+      <button type="button" class="cine-close" data-close-overlay="cineMenuOverlay" aria-label="關閉選單">&times;</button>
+      <nav class="drawer-nav" aria-label="選單項目">
+        <button type="button" class="drawer-link" data-drawer-action="start-quiz">
+          <span>開始平行人生測驗</span>
+          <small>60 秒</small>
+        </button>
+        <button type="button" class="drawer-link" data-drawer-action="preset-office">
+          <span>探索案例｜紙菸上班族</span>
+          <small>28 歲</small>
+        </button>
+        <button type="button" class="drawer-link" data-drawer-action="preset-vape">
+          <span>探索案例｜電子菸／加熱菸</span>
+          <small>22 歲</small>
+        </button>
+        <button type="button" class="drawer-link" data-drawer-action="preset-veteran">
+          <span>探索案例｜資深老菸槍</span>
+          <small>42 歲</small>
+        </button>
+        <button type="button" class="drawer-link" data-drawer-action="open-about">
+          <span>關於我們與跨領域依據</span>
+          <small>介紹</small>
+        </button>
+      </nav>
+      <div class="drawer-footer">
+        <strong>Breath &amp; Wealth</strong><br />
+        所有試算均為情境模擬，不構成投資建議或醫療診斷。<br />
+        衛福部免費戒菸專線：0800-636363
+      </div>
+    </div>
+  </div>
+
+  <script src="finance.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+  <script src="cinematic-home.js"></script>
+</body>
+</html>
