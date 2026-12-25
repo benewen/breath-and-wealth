@@ -6,8 +6,8 @@
 
 本網站把吸菸的長期花費換算成投資的機會成本，並加入呼吸治療與公共衛生的觀點。使用對象是想了解吸菸花費，或正在考慮減菸、戒菸的人。
 
-- 網站（Cloudflare Pages）：待部署後填入
-- 目前可用版本：https://benewen.github.io/breath-and-wealth/
+- 網站（Cloudflare Pages）：https://breath-and-wealth.pages.dev/
+- 備用網址（GitHub Pages）：https://benewen.github.io/breath-and-wealth/
 
 ## 功能
 
@@ -54,13 +54,18 @@
 
 | 組員 | 負責項目 |
 |---|---|
-| 待填 | 待填 |
+| 陳昀祺 | 架設網站、Excel 製作 |
+| 鄒亦珊 | Excel 製作 |
+| Oorja | Excel 驗算、影片與報告 |
+| 劉民心 | Excel 驗算、影片與報告 |
+| 朱安宥 | Excel 驗算、影片與報告 |
 
 ## 資料來源
 
 - [衛生福利部戒菸服務合約機構數（2026/7/1）](https://mohw.gov.tw/cp-16-87064-1.html)
 - [臺灣銀行新臺幣存款牌告利率（2026/1/1）](https://rate.bot.com.tw/twd/2026-01-01)
 - [行政院主計總處 2025 年 12 月物價統計](https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/235723/news11412.pdf)
-- 圖片來源：待填
+- 圖片：`assets/` 的 4 張圖片由 Google 的 AI 工具生成，非真實照片
+- AI 協助：網站初版使用 Antigravity，最後版本由 Claude 協助修改與檢查
 
 所有試算均為情境模擬，不構成投資建議或醫療診斷。
